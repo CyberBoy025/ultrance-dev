@@ -1,0 +1,101 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  password      String
+  name          String?
+  role          String    @default("ADMIN")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Project {
+  id                String   @id @default(cuid())
+  title             String
+  description       String
+  longDescription   String   @default("")
+  slug              String   @unique
+  tags              String   // JSON array stored as string
+  techStack         String   // JSON array stored as string
+  securityHighlights String  // JSON array stored as string
+  screenshots       String   // JSON array of image URLs
+  year              String
+  category          String
+  featured          Boolean  @default(false)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model BlogPost {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  excerpt     String
+  content     String   // Markdown content
+  author      String   @default("Somorin Favour")
+  category    String
+  tags        String   // JSON array stored as string
+  status      String   @default("DRAFT")
+  featured    Boolean  @default(false)
+  readTime    String?
+  publishedAt DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  name        String
+  email       String
+  phone       String?
+  message     String?
+  status      String   @default("NEW")
+  bookedDate  DateTime?
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model SiteSettings {
+  id              String   @id @default("1")
+  siteTitle       String   @default("ULTRANCE DEV")
+  siteTagline     String   @default("Digital Security Architect")
+  heroTitle       String   @default("CyberBoy")
+  heroSubtitle    String   @default("Digital Security Architect")
+  heroDescription String   @default("Securing • Designing • Engineering the Web")
+  contactEmail    String   @default("contact@ultrance.dev")
+  whatsappNumber  String   @default("+2349017944320")
+  whatsappMessage String   @default("Hello! I'm interested in discussing cybersecurity services.")
+  calendlyUrl     String   @default("https://calendly.com/somorinfavour2002/cybersecurity-consultation")
+  twitterUrl      String?
+  linkedinUrl     String?
+  githubUrl       String?
+  aboutContent    String?  // JSON for about page sections
+  servicesContent String?  // JSON for services list
+  cybersecurityContent String? // JSON for cybersecurity page content
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+

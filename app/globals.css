@@ -1,0 +1,248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+  --font-jetbrains-mono: 'JetBrains Mono', monospace;
+  
+  /* Light mode variables */
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #020617;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --neon: #00f7ff;
+  --accent: #0f172a;
+}
+
+html.dark {
+  /* Dark mode variables */
+  --bg: #0a0a0a;
+  --card: #111111;
+  --text: #ffffff;
+  --muted: #a1a1aa;
+  --border: rgba(255, 255, 255, 0.1);
+  --neon: #00f0ff;
+  --accent: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+    font-family: var(--font-inter);
+    background-color: var(--bg);
+    color: var(--text);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--accent);
+  }
+  
+  p, .text-muted {
+    color: var(--muted);
+  }
+  
+  /* Ensure headings in cards use accent color */
+  .glass-card h1,
+  .glass-card h2,
+  .glass-card h3,
+  .glass-card h4,
+  .glass-card h5,
+  .glass-card h6 {
+    color: var(--accent);
+  }
+  
+  .glass-card p {
+    color: var(--muted);
+  }
+}
+
+@layer utilities {
+  /* Glass card - enterprise-grade design */
+  .glass-card {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.05),
+      0 0 0 1px rgba(0, 247, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border-radius: 1rem;
+  }
+  
+  html.dark .glass-card {
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(0, 240, 255, 0.1),
+      0 4px 20px rgba(0, 240, 255, 0.1);
+  }
+  
+  /* Legacy glass class for backward compatibility - now uses glass-card */
+  .glass {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.05),
+      0 0 0 1px rgba(0, 247, 255, 0.08);
+    backdrop-filter: blur(14px);
+  }
+  
+  html.dark .glass {
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(0, 240, 255, 0.1),
+      0 4px 20px rgba(0, 240, 255, 0.1);
+  }
+  
+  .glass-light {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.05),
+      0 0 0 1px rgba(0, 247, 255, 0.12);
+    backdrop-filter: blur(14px);
+  }
+  
+  html.dark .glass-light {
+    box-shadow:
+      0 10px 25px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(0, 240, 255, 0.15),
+      0 4px 20px rgba(0, 240, 255, 0.15);
+  }
+  
+  /* Neon - restricted to icons and buttons only */
+  .neon {
+    text-shadow: 0 0 6px rgba(0, 247, 255, 0.4);
+  }
+  
+  html.dark .neon {
+    text-shadow: 0 0 6px rgba(0, 240, 255, 0.5), 0 0 12px rgba(0, 240, 255, 0.3);
+  }
+  
+  /* Enhanced neon glow for neon-colored text */
+  .text-neon-blue-light {
+    color: #00f0ff;
+  }
+  
+  .text-neon-blue-light.neon {
+    color: #00f0ff;
+    text-shadow: 0 0 6px rgba(0, 247, 255, 0.4);
+  }
+  
+  html.dark .text-neon-blue-light.neon {
+    color: #00f0ff;
+    text-shadow: 0 0 6px rgba(0, 240, 255, 0.5), 0 0 12px rgba(0, 240, 255, 0.3);
+  }
+  
+  .text-neon-green-light {
+    color: #39ff14;
+  }
+  
+  .text-neon-green-light.neon {
+    color: #39ff14;
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.4);
+  }
+  
+  html.dark .text-neon-green-light.neon {
+    color: #39ff14;
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.5), 0 0 12px rgba(57, 255, 20, 0.3);
+  }
+  
+  /* Legacy neon classes - now restricted */
+  .text-neon-blue {
+    color: var(--neon);
+    text-shadow: 0 0 6px rgba(0, 247, 255, 0.4);
+  }
+  
+  html.dark .text-neon-blue {
+    color: #00f0ff;
+    text-shadow: 0 0 6px rgba(0, 240, 255, 0.5), 0 0 12px rgba(0, 240, 255, 0.3);
+  }
+  
+  .text-neon-green {
+    color: #39ff14;
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.4);
+  }
+  
+  html.dark .text-neon-green {
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.5), 0 0 12px rgba(57, 255, 20, 0.3);
+  }
+  
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(0, 247, 255, 0.3);
+  }
+  
+  html.dark .glow-blue {
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+  }
+  
+  .glow-green {
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.3);
+  }
+  
+  html.dark .glow-green {
+    box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+  }
+  
+  .shadow-neon-blue {
+    box-shadow: 0 4px 20px rgba(0, 247, 255, 0.15);
+  }
+  
+  html.dark .shadow-neon-blue {
+    box-shadow: 0 4px 20px rgba(0, 240, 255, 0.2);
+  }
+  
+  /* Background color utilities for neon colors */
+  .bg-neon-blue-light {
+    background-color: #00f0ff;
+  }
+  
+  .bg-neon-green-light {
+    background-color: #39ff14;
+  }
+}
+
+/* Scanline overlay effect */
+.scanlines::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    transparent 50%,
+    rgba(0, 240, 255, 0.03) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 1000;
+  animation: scanline 8s linear infinite;
+}
+
+html:not(.dark) .scanlines::before {
+  background: linear-gradient(
+    transparent 50%,
+    rgba(0, 0, 0, 0.01) 50%
+  );
+}
+
+/* Grid background pattern */
+.grid-pattern {
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.15) 1px, transparent 1px);
+  background-size: 50px 50px;
+  animation: grid-pulse 3s ease-in-out infinite;
+  position: absolute;
+  inset: 0;
+}
+
+html:not(.dark) .grid-pattern {
+  background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
